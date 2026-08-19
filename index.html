@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دروس البرمجة مع بشمهندس أيمن نعيم — احجز مكانك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg-black: #08090b;
+            --panel-teal: #0f2226;
+            --panel-teal-2: #0b1a1d;
+            --gold: #f4c430;
+            --gold-soft: #e0b52e;
+            --purple: #6d2fa8;
+            --purple-2: #8b3fd1;
+            --magenta: #c23fa5;
+            --white: #f3f1ec;
+            --chalk: #cfe8e6;
+            --line: rgba(244, 196, 48, 0.18);
+            --radius: 14px;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: radial-gradient(ellipse 900px 500px at 85% 10%, rgba(194, 63, 165, 0.10), transparent 60%), radial-gradient(ellipse 700px 500px at 10% 30%, rgba(20, 80, 80, 0.18), transparent 60%), var(--bg-black);
+            color: var(--white);
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .wrap {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        /* ---------- Header ---------- */
+        
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 4px 8px;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .brand-badge {
+            background: var(--white);
+            color: #111;
+            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+        }
+        
+        .brand-name {
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 1.15;
+            text-align: right;
+        }
+        
+        .art1code {
+            font-family: 'Lalezar', cursive;
+            color: #e6473c;
+            font-size: 15px;
+            letter-spacing: 1px;
+            border: 2px solid #e6473c;
+            border-radius: 8px;
+            padding: 2px 8px;
+            transform: rotate(-3deg);
+            display: inline-block;
+        }
+        /* ---------- Hero ---------- */
+        
+        .hero {
+            text-align: center;
+            padding: 34px 0 18px;
+            position: relative;
+        }
+        
+        .eyebrow {
+            color: var(--chalk);
+            opacity: 0.8;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        
+        h1 {
+            font-family: 'Lalezar', cursive;
+            font-weight: 400;
+            font-size: clamp(40px, 11vw, 58px);
+            color: var(--gold);
+            margin: 0;
+            line-height: 1.05;
+            text-shadow: 0 0 30px rgba(244, 196, 48, 0.25);
+            overflow: hidden;
+            white-space: nowrap;
+            border-left: 0;
+            display: inline-block;
+            max-width: 100%;
+            animation: chalkwrite 1.4s steps(28, end) forwards;
+            width: 0;
+        }
+        
+        @keyframes chalkwrite {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+        
+        .with-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0;
+            font-family: 'Cairo';
+            font-weight: 700;
+            font-size: 15px;
+        }
+        
+        .badge {
+            background: var(--purple);
+            color: var(--white);
+            border-radius: 999px;
+            padding: 5px 16px;
+            font-size: 14px;
+            box-shadow: 0 0 0 3px rgba(109, 47, 168, 0.25);
+        }
+        
+        .subhead {
+            font-family: 'Lalezar';
+            font-weight: 400;
+            font-size: clamp(22px, 6vw, 30px);
+            color: var(--white);
+            margin: 6px 0 0;
+        }
+        
+        .underline-svg {
+            display: block;
+            margin: 6px auto 0;
+        }
+        
+        .tagline {
+            margin-top: 22px;
+            font-size: 15px;
+            color: var(--chalk);
+            opacity: 0.85;
+        }
+        
+        .tagline b {
+            color: var(--gold-soft);
+            font-weight: 700;
+        }
+        /* ---------- Booking Panel ---------- */
+        
+        .panel {
+            margin-top: 34px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%), var(--panel-teal);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 26px 22px 24px;
+            position: relative;
+            box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+        }
+        
+        .panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius);
+            background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 34px);
+            pointer-events: none;
+        }
+        
+        .panel h2 {
+            font-family: 'Lalezar';
+            font-weight: 400;
+            font-size: 26px;
+            color: var(--gold);
+            margin: 0 0 4px;
+        }
+        
+        .panel p.desc {
+            margin: 0 0 20px;
+            font-size: 13.5px;
+            color: var(--chalk);
+            opacity: 0.8;
+        }
+        
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--chalk);
+            margin: 0 0 6px;
+            opacity: 0.9;
+        }
+        
+        .field {
+            margin-bottom: 16px;
+        }
+        
+        input[type=text],
+        input[type=tel],
+        select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            color: var(--white);
+            border-radius: 10px;
+            padding: 13px 14px;
+            font-family: 'Cairo';
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+            transition: border-color .15s, background .15s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        
+        select {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' stroke='%23f4c430' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+            background-repeat: no-repeat;
+            background-position: left 14px center;
+            padding-left: 36px;
+        }
+        
+        select option {
+            background: #12262a;
+            color: var(--white);
+        }
+        
+        input::placeholder {
+            color: rgba(243, 241, 236, 0.35);
+        }
+        
+        input:focus,
+        select:focus {
+            border-color: var(--gold);
+            background: rgba(244, 196, 48, 0.06);
+        }
+        
+        .error-text {
+            color: #ff8a7a;
+            font-size: 12.5px;
+            margin-top: 6px;
+            display: none;
+        }
+        
+        button.submit {
+            width: 100%;
+            margin-top: 6px;
+            background: linear-gradient(180deg, var(--gold), var(--gold-soft));
+            color: #1a1400;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 18px;
+            font-family: 'Cairo';
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform .12s, box-shadow .12s, opacity .12s;
+            box-shadow: 0 10px 24px -8px rgba(244, 196, 48, 0.45);
+        }
+        
+        button.submit:hover {
+            transform: translateY(-1px);
+        }
+        
+        button.submit:active {
+            transform: translateY(0);
+        }
+        
+        button.submit:disabled {
+            opacity: 0.6;
+            cursor: default;
+            transform: none;
+        }
+        
+        button.submit svg {
+            transition: transform .15s;
+        }
+        
+        button.submit:hover svg {
+            transform: translateX(-3px);
+        }
+        
+        .status {
+            margin-top: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            padding: 12px 14px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .status.ok {
+            display: block;
+            background: rgba(80, 200, 150, 0.12);
+            color: #7be0b8;
+            border: 1px solid rgba(80, 200, 150, 0.3);
+        }
+        
+        .status.err {
+            display: block;
+            background: rgba(230, 71, 60, 0.1);
+            color: #ff8a7a;
+            border: 1px solid rgba(230, 71, 60, 0.3);
+        }
+        /* ---------- Footer / contact ---------- */
+        
+        .contact {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .contact .label {
+            font-size: 13px;
+            color: var(--chalk);
+            opacity: 0.75;
+            margin-bottom: 10px;
+        }
+        
+        .phone-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            padding: 10px 20px;
+        }
+        
+        .phone-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: var(--purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .phone-pill a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            direction: ltr;
+        }
+        
+        .social-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        
+        .social-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            transition: transform .15s, border-color .15s, background .15s;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold);
+        }
+        
+        .social-btn.fb {
+            background: linear-gradient(135deg, rgba(59, 89, 152, 0.25), rgba(255, 255, 255, 0.04));
+        }
+        
+        .social-btn.ig {
+            background: linear-gradient(135deg, rgba(194, 63, 165, 0.3), rgba(244, 196, 48, 0.15));
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 36px;
+            font-size: 12px;
+            color: rgba(243, 241, 236, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+
+        <header>
+            <span class="art1code">ART1CODE</span>
+            <div class="brand">
+                <div class="brand-name">أيمن<br>نعيم</div>
+                <div class="brand-badge">j</div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="eyebrow">لأولى وتانية بكالوريا</div>
+            <h1>دروس البرمجة</h1>
+            <div class="with-badge"><span class="badge">مع</span></div>
+            <div class="subhead">بشمهندس أيمن نعيم</div>
+            <svg class="underline-svg" width="220" height="10" viewBox="0 0 220 10">
+      <path d="M4 6 Q 110 -2 216 6" stroke="#8b3fd1" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+            <p class="tagline">احجز مكانك دلوقتي وابدأ رحلتك في <b>البرمجة</b> مع بشمهندس أيمن نعيم</p>
+        </section>
+
+        <section class="panel">
+            <h2>احجز مكانك الآن</h2>
+            <p class="desc">املأ بياناتك وهنتواصل معاك لتأكيد الحجز</p>
+
+            <form id="bookingForm" novalidate>
+                <div class="field">
+                    <label for="name">الاسم بالكامل</label>
+                    <input type="text" id="name" name="name" placeholder="اكتب اسمك هنا" autocomplete="name">
+                    <div class="error-text" id="nameError">من فضلك اكتب الاسم</div>
+                </div>
+
+                <div class="field">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" inputmode="numeric" autocomplete="tel" dir="ltr" style="text-align:right;">
+                    <div class="error-text" id="phoneError">من فضلك اكتب رقم هاتف صحيح</div>
+                </div>
+
+                <div class="field">
+                    <label for="grade">الصف الدراسي</label>
+                    <select id="grade" name="grade">
+          <option value="" disabled selected>اختر الصف الدراسي</option>
+          <option value="اولى ثانوي">اولى ثانوي</option>
+          <option value="تانية ثانوي">تانية ثانوي</option>
+        </select>
+                    <div class="error-text" id="gradeError">من فضلك اختر الصف الدراسي</div>
+                </div>
+
+                <button type="submit" class="submit" id="submitBtn">
+        <span id="submitLabel">احجز الآن</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#1a1400" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+                <div class="status" id="statusBox"></div>
+            </form>
+        </section>
+
+        <section class="contact">
+            <div class="label">للتواصل والاستفسار</div>
+            <div class="phone-pill">
+                <div class="phone-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.7 3.6 4.9 6.3 6.3l2.1-2.1c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.6c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1.1L6.6 10.8z" fill="white"/></svg>
+                </div>
+                <a href="tel:01067540079">01067540079</a>
+            </div>
+
+            <div class="social-row">
+                <a class="social-btn fb" href="https://www.facebook.com/profile.php?id=61591935203092&locale=ar_AR" target="_blank" rel="noopener" aria-label="فيسبوك">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 9h2.5V6h-2.5c-2.2 0-4 1.8-4 4v2H8v3h2v6h3v-6h2.5l.5-3H13v-1.5c0-.6.4-1.5 1-1.5z" fill="white"/></svg>
+                </a>
+                <a class="social-btn ig" href="https://www.instagram.com/arti_code_1/" target="_blank" rel="noopener" aria-label="انستجرام">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="white" stroke-width="1.8"/><circle cx="12" cy="12" r="3.7" stroke="white" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="white"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <footer>دروس البرمجة بشمهندس أيمن نعيم — ART1CODE</footer>
+    </div>
+
+    <script>
+        // ====== إعدادات مهمة: ضع رابط Google Apps Script هنا ======
+        const SCRIPT_URL = "";
+        // ===========================================================
+
+        const form = document.getElementById('bookingForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitLabel = document.getElementById('submitLabel');
+        const statusBox = document.getElementById('statusBox');
+
+        function showError(id, show) {
+            document.getElementById(id).style.display = show ? 'block' : 'none';
+        }
+
+        function validPhone(v) {
+            return /^01[0125][0-9]{8}$/.test(v.trim());
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            statusBox.className = 'status';
+            statusBox.textContent = '';
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const grade = document.getElementById('grade').value;
+
+            let ok = true;
+            showError('nameError', false);
+            showError('phoneError', false);
+            showError('gradeError', false);
+
+            if (!name) {
+                showError('nameError', true);
+                ok = false;
+            }
+            if (!validPhone(phone)) {
+                showError('phoneError', true);
+                ok = false;
+            }
+            if (!grade) {
+                showError('gradeError', true);
+                ok = false;
+            }
+            if (!ok) return;
+
+            if (SCRIPT_URL.indexOf('PASTE_YOUR') === 0) {
+                statusBox.className = 'status err';
+                statusBox.textContent = 'لسه مفيش رابط Google Sheet متوصل. راجع تعليمات الإعداد.';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitLabel.textContent = 'جاري الحجز...';
+
+            const params = new URLSearchParams();
+            params.append('name', name);
+            params.append('phone', phone);
+            params.append('grade', grade);
+            params.append('timestamp', new Date().toISOString());
+
+            fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: params.toString()
+                })
+                .then(function() {
+                    statusBox.className = 'status ok';
+                    statusBox.textContent = 'تم الحجز بنجاح! هنتواصل معاك قريب.';
+                    form.reset();
+                })
+                .catch(function() {
+                    statusBox.className = 'status err';
+                    statusBox.textContent = 'حصل خطأ أثناء الحجز، حاول تاني أو تواصل معانا على الرقم.';
+                })
+                .finally(function() {
+                    submitBtn.disabled = false;
+                    submitLabel.textContent = 'احجز الآن';
+                });
+        });
+    </script>
+</body>
+
+</html>
